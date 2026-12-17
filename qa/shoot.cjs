@@ -17,7 +17,7 @@ const fs = require('fs'); fs.mkdirSync(OUT, { recursive: true });
     await page.mouse.move(900, 380);
     await page.waitForTimeout(2600); await page.screenshot({ path: OUT + '/' + name + '-01-hero.png' });
     const sec = await page.evaluate(() => { const g = (id) => { const e = document.getElementById(id); return { top: e.offsetTop, travel: e.offsetHeight - innerHeight }; }; return { preface: g('preface'), houses: g('houses'), look: g('lookbook'), index: g('index').top, commission: g('commission').top, H: document.documentElement.scrollHeight }; });
-    const go = async (y, label, wait = 1800) => { await page.evaluate((y) => window.scrollTo(0, y), Math.round(y)); await page.waitForTimeout(wait); if (label) await page.screenshot({ path: OUT + '/' + name + '-' + label + '.png' }); };
+    const go = async (y, label, wait = 2600) => { await page.evaluate((y) => window.scrollTo(0, y), Math.round(y)); await page.waitForTimeout(wait); if (label) await page.screenshot({ path: OUT + '/' + name + '-' + label + '.png' }); };
     await go(sec.preface.top + sec.preface.travel * 0.7, '02-preface');
     await go(sec.houses.top + sec.houses.travel * 0.08, '03-house-labs');
     await go(sec.houses.top + sec.houses.travel * 0.33, '04-house-transition', 2000);
